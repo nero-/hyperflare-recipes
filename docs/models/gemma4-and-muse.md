@@ -79,6 +79,21 @@
   supports recipient headers (`self` reasoning, `commentary`/`user` content),
   ATEM tool calls, and `low`, `medium`, `high`, or `xhigh` reasoning effort
   (default `xhigh`).
+- **Runtime steering (`--steering-sidecar PATH`):** Loads a Flare Schema-v2
+  safetensors sidecar (`format = "flare-runtime-steering-v2"`, rank 1..3
+  orthonormal `basis` `[R, 6656]`, scalar or `[R]` `strength` in `[0, 2]`,
+  optional `post_o_proj` `read_basis` `[R, 6656]`; `pre_o_proj` is not
+  implemented) indexed by decoder layer `0..51` and applies
+  `project_subspace_steering` to each active layer's post-MLP block residual
+  output before DFlash2 context capture. Per-request
+  `core_parameters.steering_scale` in `[0.0, 1.0]` defaults to `0.0` (bit-exact
+  passthrough), isolates prefix caches across scales, and hashes the sidecar
+  under `muse_glimmer.steering_sidecar_sha256` (`ParameterScope.TARGET_WEIGHT`)
+  so `--reuse-weights` never mixes unsteered and steered cores. Present
+  qualification covers CPU contract/decoder/manifest tests and SM120 CUDA
+  parity, CUDA Graph replay, and `torch.compile(fullgraph=True)` tests; full
+  clean-`main` `ignition export` + live `flare run` (SM120 TP1, two-host TP2,
+  and SM103/SM121) is tracked in `docs/TODO.txt`.
 
 ## `muse_spark` (`muse-spark-open-nvfp4`)
 

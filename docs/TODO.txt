@@ -421,6 +421,17 @@
     serving are verified. Close when resident TP4 (and SM103/SM121) pass export,
     live serving parity, and weight-reuse manifest checks.
 
+[ ] Qualify schema-v2 `post_o_proj` runtime steering (`--steering-sidecar`) on
+    Muse Glimmer (`muse_glimmer` / `muse-glimmer-1.5-30b-nvfp4`) with full
+    Layer-3 `ignition export` and live `flare run` on clean `main` at TP1 on
+    SM120 (plus two-host TP2 and SM103/SM121 when base Muse Glimmer hardware
+    qualification expands). CPU contract/decoder/weight-declaration tests and
+    SM120 CUDA parity, CUDA Graph replay, and `torch.compile(fullgraph=True)`
+    tests are verified. Close when exported-core serving passes bit-exact `0.0`
+    passthrough, active `0.5`/`1.0` and mixed-scale concurrent batch isolation
+    across `prefill`/`decode`/`speculative`, and `--reuse-weights` mismatch
+    rejection between unsteered, steered, and replaced sidecars.
+
 [ ] Qualify DeepSeek-V4.1 fused shared-expert steering addend
     (`steer_shared_expert(..., addend=routed)` in
     `hyperflare_recipes/recipes/deepseek41/decoder.py`) with full Layer-3
